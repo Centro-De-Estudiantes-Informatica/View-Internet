@@ -79,15 +79,10 @@ export function RegisterPaymentForm({
   const error = (name: string) => failed?.fields?.[name]
 
   useEffect(() => {
-    if (state?.ok) {
-      toast.success(
-        `Pago registrado: ${state.data.user.fullName}, ${formatPeriodo(state.data.periodo)}`,
-      )
-      router.push(`/admin/personas/${state.data.user.id}`)
-    } else if (failed?.code === "RATE_MISSING") {
+    if (failed?.code === "RATE_MISSING") {
       toast.error(failed.message)
     }
-  }, [state, failed, router])
+  }, [failed])
 
   const periods = [-2, -1, 0, 1, 2].map((offset) => shiftPeriodo(billing.periodo, offset))
 

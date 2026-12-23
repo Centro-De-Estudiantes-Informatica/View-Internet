@@ -17,11 +17,11 @@ La web corre en el puerto **3001** porque la API usa el 3000.
 
 ### Variables de entorno
 
-| Variable                    | Obligatoria | Descripción                                                                                                                           |
-| --------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `API_BASE_URL`              | Sí          | URL de la API sin barra final, p. ej. `http://localhost:3000`                                                                         |
-| `SESSION_SECRET`            | Sí          | Clave de al menos 32 caracteres para cifrar la cookie. Genera una con `openssl rand -base64 32`. Cambiarla cierra todas las sesiones. |
-| `API_MOCKING`               | No          | `enabled` activa la API simulada en `/api/mock`                                                                                       |
+| Variable         | Obligatoria | Descripción                                                                                                                           |
+| ---------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `API_BASE_URL`   | Sí          | URL de la API sin barra final, p. ej. `http://localhost:3000`                                                                         |
+| `SESSION_SECRET` | Sí          | Clave de al menos 32 caracteres para cifrar la cookie. Genera una con `openssl rand -base64 32`. Cambiarla cierra todas las sesiones. |
+| `API_MOCKING`    | No          | `enabled` activa la API simulada en `/api/mock`                                                                                       |
 
 Se validan al arrancar (`src/instrumentation.ts`): si falta alguna obligatoria, el servidor no inicia y dice cuál.
 

@@ -79,7 +79,9 @@ export function PaymentsTable({
                         {p.user.fullName}
                       </Link>
                       {p.user.cedula && (
-                        <span className="tabular text-xs text-muted-foreground">{p.user.cedula}</span>
+                        <span className="tabular text-xs text-muted-foreground">
+                          {p.user.cedula}
+                        </span>
                       )}
                     </div>
                   </td>

@@ -24,6 +24,13 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
     createUser,
     null,
   )
+  const failed = state && !state.ok ? state : undefined
+  const error = (name: string) => failed?.fields?.[name]
+  const described = (name: string) => (error(name) ? `${name}-error` : undefined)
+  const values = failed?.values ?? {}
+  const [role, setRole] = useState<"ESTUDIANTE" | "ADMIN">(
+    values.role === "ADMIN" ? "ADMIN" : "ESTUDIANTE",
+  )
 
   if (state?.ok) {
     return (
@@ -45,6 +52,7 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
         <DialogFooter>
           <Link
             href={`/admin/personas/${state.data.user.id}`}
+            onClick={onDone}
             className="inline-flex h-11 items-center justify-center rounded-lg border px-4 text-sm"
           >
             Ver ficha
@@ -56,14 +64,6 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
       </div>
     )
   }
-
-  const failed = state && !state.ok ? state : undefined
-  const error = (name: string) => failed?.fields?.[name]
-  const described = (name: string) => (error(name) ? `${name}-error` : undefined)
-  const values = failed?.values ?? {}
-  const [role, setRole] = useState<"ESTUDIANTE" | "ADMIN">(
-    values.role === "ADMIN" ? "ADMIN" : "ESTUDIANTE",
-  )
 
   return (
     <form key={JSON.stringify(values)} action={action} className="flex flex-col gap-4" noValidate>
