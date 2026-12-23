@@ -1,6 +1,7 @@
 "use server"
 
 import { refresh } from "next/cache"
+import { redirect } from "next/navigation"
 import { api, call } from "@/lib/api/client"
 import type { Payment } from "@/lib/api/types"
 import type { ActionResult } from "@/lib/errors"
@@ -39,20 +40,20 @@ async function registerCashPaymentImpl(formData: FormData): Promise<ActionResult
   if (!amount) fields.amount = "Escribe un monto mayor que cero"
   if (Object.keys(fields).length) return invalid(fields)
 
+  let payment: Payment
   try {
     const client = await api()
-    const payment = await call(
+    payment = await call(
       client.POST("/payments/cash", {
         body: { userId, periodo, currency, amount: amount!, paidAt, note: note || undefined },
       }),
     )
-    refresh()
-    return { ok: true, data: payment, message: "Pago registrado" }
   } catch (error) {
     return toFailure(error, (code) =>
       code === "DATE_IN_FUTURE" ? { paidAt: "La fecha no puede ser futura" } : undefined,
     )
   }
+  redirect(`/admin/personas/${payment.user.id}`)
 }
 
 export async function approvePayment(paymentId: string): Promise<ActionResult> {
@@ -153,8 +154,6 @@ async function reportMobilePaymentImpl(formData: FormData): Promise<ActionResult
         bodySerializer: (value) => value as unknown as FormData,
       }),
     )
-    refresh()
-    return { ok: true, data: undefined, message: "Pago enviado para revisión" }
   } catch (error) {
     return toFailure(error, (code): Record<string, string> | undefined => {
       if (code === "DUPLICATE_REFERENCE") return { reference: "Esta referencia ya fue reportada" }
@@ -164,4 +163,5 @@ async function reportMobilePaymentImpl(formData: FormData): Promise<ActionResult
       return undefined
     })
   }
+  redirect("/mi-cuenta")
 }

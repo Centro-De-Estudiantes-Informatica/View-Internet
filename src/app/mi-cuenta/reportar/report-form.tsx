@@ -1,9 +1,7 @@
 "use client"
 
 import { ImageUp } from "lucide-react"
-import { useRouter } from "next/navigation"
-import { useActionState, useEffect, useState } from "react"
-import { toast } from "sonner"
+import { useActionState, useState } from "react"
 import { Field, FormError, fieldClass } from "@/components/forms/field"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -22,7 +20,6 @@ export function ReportForm({
   periodo: string
   today: string
 }) {
-  const router = useRouter()
   const [state, action, pending] = useActionState<ActionResult, FormData>(reportMobilePayment, null)
   const [fileLabel, setFileLabel] = useState<string>()
   const [fileError, setFileError] = useState<string>()
@@ -30,13 +27,6 @@ export function ReportForm({
   const values = failed?.values ?? {}
   const error = (name: string) => failed?.fields?.[name]
   const described = (name: string) => (error(name) ? `${name}-error` : undefined)
-
-  useEffect(() => {
-    if (state?.ok) {
-      toast.success(state.message)
-      router.push("/mi-cuenta")
-    }
-  }, [state, router])
 
   async function onFile(event: React.ChangeEvent<HTMLInputElement>) {
     const input = event.currentTarget

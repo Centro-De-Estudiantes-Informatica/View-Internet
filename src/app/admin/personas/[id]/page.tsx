@@ -43,7 +43,9 @@ async function Person({ params }: { params: PageProps<"/admin/personas/[id]">["p
   const [listing, payments] = await Promise.all([
     call(
       client.GET("/users", {
-        params: { query: { q: user.cedula.replace(/\D/g, "") || user.fullName, pageSize: 5 } },
+        params: {
+          query: { q: (user.cedula ?? "").replace(/\D/g, "") || user.fullName, pageSize: 5 },
+        },
       }),
     ),
     call(client.GET("/payments", { params: { query: { userId: id, pageSize: 100 } } })),
